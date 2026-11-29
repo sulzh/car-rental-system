@@ -29,13 +29,15 @@ describe("DateRange", () => {
 
   test("throws when the start date is invalid", () => {
     expect(
-      () => new DateRange(new Date("invalid"), new Date("2026-11-05T10:00:00Z")),
+      () =>
+        new DateRange(new Date("invalid"), new Date("2026-11-05T10:00:00Z")),
     ).toThrow("Invalid date");
   });
 
   test("throws when the end date is invalid", () => {
     expect(
-      () => new DateRange(new Date("2026-11-01T10:00:00Z"), new Date("invalid")),
+      () =>
+        new DateRange(new Date("2026-11-01T10:00:00Z"), new Date("invalid")),
     ).toThrow("Invalid date");
   });
 
@@ -109,50 +111,46 @@ describe("DateRange", () => {
 
     expect(first.overlaps(second)).toBe(false);
   });
-});
 
-test("detects identical ranges as overlapping", () => {
-  const first = new DateRange(
-    new Date("2026-11-01T10:00:00Z"),
-    new Date("2026-11-05T10:00:00Z"),
-  );
+  test("detects identical ranges as overlapping", () => {
+    const first = new DateRange(
+      new Date("2026-11-01T10:00:00Z"),
+      new Date("2026-11-05T10:00:00Z"),
+    );
 
-  const second = new DateRange(
-    new Date("2026-11-01T10:00:00Z"),
-    new Date("2026-11-05T10:00:00Z"),
-  );
+    const second = new DateRange(
+      new Date("2026-11-01T10:00:00Z"),
+      new Date("2026-11-05T10:00:00Z"),
+    );
 
-  expect(first.overlaps(second)).toBe(true);
-});
+    expect(first.overlaps(second)).toBe(true);
+  });
 
-test("detects fully contained ranges as overlapping", () => {
-  const outer = new DateRange(
-    new Date("2026-11-01T10:00:00Z"),
-    new Date("2026-11-05T10:00:00Z"),
-  );
+  test("detects fully contained ranges as overlapping", () => {
+    const outer = new DateRange(
+      new Date("2026-11-01T10:00:00Z"),
+      new Date("2026-11-05T10:00:00Z"),
+    );
 
-  const inner = new DateRange(
-    new Date("2026-11-02T10:00:00Z"),
-    new Date("2026-11-03T10:00:00Z"),
-  );
+    const inner = new DateRange(
+      new Date("2026-11-02T10:00:00Z"),
+      new Date("2026-11-03T10:00:00Z"),
+    );
 
-  expect(outer.overlaps(inner)).toBe(true);
-  expect(inner.overlaps(outer)).toBe(true);
-});
+    expect(outer.overlaps(inner)).toBe(true);
+    expect(inner.overlaps(outer)).toBe(true);
+  });
 
-test("is unaffected by mutations of constructor arguments", () => {
-  const start = new Date("2026-11-01T10:00:00Z");
-  const end = new Date("2026-11-05T10:00:00Z");
+  test("is unaffected by mutations of constructor arguments", () => {
+    const start = new Date("2026-11-01T10:00:00Z");
+    const end = new Date("2026-11-05T10:00:00Z");
 
-  const range = new DateRange(start, end);
+    const range = new DateRange(start, end);
 
-  start.setUTCDate(10);
-  end.setUTCDate(20);
+    start.setUTCDate(10);
+    end.setUTCDate(20);
 
-  expect(range.start.toISOString()).toBe(
-    "2026-11-01T10:00:00.000Z",
-  );
-  expect(range.end.toISOString()).toBe(
-    "2026-11-05T10:00:00.000Z",
-  );
+    expect(range.start.toISOString()).toBe("2026-11-01T10:00:00.000Z");
+    expect(range.end.toISOString()).toBe("2026-11-05T10:00:00.000Z");
+  });
 });

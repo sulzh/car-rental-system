@@ -14,36 +14,33 @@ describe("CarRentalService", () => {
     ).toThrow("Car IDs must be unique");
   });
 
-  it.each([
-    CarType.SEDAN,
-    CarType.SUV,
-    CarType.VAN,
-  ])("creates a reservation for an available %s", (carType) => {
-    const service = new CarRentalService([
-      new Car("car-1", carType),
-    ]);
+  it.each([CarType.SEDAN, CarType.SUV, CarType.VAN])(
+    "creates a reservation for an available %s",
+    (carType) => {
+      const service = new CarRentalService([new Car("car-1", carType)]);
 
-    const result = service.reserve({
-      carType,
-      startDate: new Date("2026-12-01T10:00:00Z"),
-      days: 3,
-    });
+      const result = service.reserve({
+        carType,
+        startDate: new Date("2026-12-01T10:00:00Z"),
+        days: 3,
+      });
 
-    expect(result.success).toBe(true);
+      expect(result.success).toBe(true);
 
-    if (result.success) {
-      expect(result.reservation.id).toBeTruthy();
-      expect(result.reservation.carId).toBe("car-1");
+      if (result.success) {
+        expect(result.reservation.id).toBeTruthy();
+        expect(result.reservation.carId).toBe("car-1");
 
-      expect(result.reservation.period.start).toEqual(
-        new Date("2026-12-01T10:00:00Z"),
-      );
+        expect(result.reservation.period.start).toEqual(
+          new Date("2026-12-01T10:00:00Z"),
+        );
 
-      expect(result.reservation.period.end).toEqual(
-        new Date("2026-12-04T10:00:00Z"),
-      );
-    }
-  });
+        expect(result.reservation.period.end).toEqual(
+          new Date("2026-12-04T10:00:00Z"),
+        );
+      }
+    },
+  );
 
   it("returns NO_CAR_AVAILABLE when no matching car is available", () => {
     const service = new CarRentalService([new Car("car-1", CarType.SEDAN)]);
@@ -120,9 +117,7 @@ describe("CarRentalService", () => {
     expect(second.success).toBe(true);
 
     if (first.success && second.success) {
-      expect(first.reservation.carId).not.toBe(
-        second.reservation.carId,
-      );
+      expect(first.reservation.carId).not.toBe(second.reservation.carId);
     }
 
     expect(third).toEqual({
@@ -147,9 +142,7 @@ describe("CarRentalService", () => {
   );
 
   it("checks availability against all existing reservations", () => {
-    const service = new CarRentalService([
-      new Car("car-1", CarType.SUV),
-    ]);
+    const service = new CarRentalService([new Car("car-1", CarType.SUV)]);
 
     const first = service.reserve({
       carType: CarType.SUV,
@@ -194,9 +187,7 @@ describe("CarRentalService", () => {
   });
 
   it("rejects an invalid start date", () => {
-    const service = new CarRentalService([
-      new Car("car-1", CarType.SUV),
-    ]);
+    const service = new CarRentalService([new Car("car-1", CarType.SUV)]);
 
     expect(() =>
       service.reserve({

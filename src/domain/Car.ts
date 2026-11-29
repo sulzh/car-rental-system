@@ -1,4 +1,4 @@
-import { CarType } from "./CarType";
+import type { CarType } from "./CarType";
 
 export class Car {
   constructor(

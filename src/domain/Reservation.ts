@@ -1,4 +1,4 @@
-import { DateRange } from "./DateRange";
+import type { DateRange } from "./DateRange";
 
 export class Reservation {
   constructor(
@@ -16,9 +16,6 @@ export class Reservation {
   }
 
   conflictsWith(carId: string, period: DateRange): boolean {
-    return (
-      this.carId === carId &&
-      this.period.overlaps(period)
-    );
+    return this.carId === carId && this.period.overlaps(period);
   }
 }

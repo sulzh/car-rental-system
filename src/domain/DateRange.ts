@@ -2,17 +2,11 @@ export class DateRange {
   private readonly startTimestamp: number;
   private readonly endTimestamp: number;
 
-  constructor(
-    start: Date,
-    end: Date,
-  ) {
+  constructor(start: Date, end: Date) {
     const startTimestamp = start.getTime();
     const endTimestamp = end.getTime();
-    
-    if (
-      Number.isNaN(startTimestamp) ||
-      Number.isNaN(endTimestamp)
-    ) {
+
+    if (Number.isNaN(startTimestamp) || Number.isNaN(endTimestamp)) {
       throw new Error("Invalid date");
     }
 
@@ -33,6 +27,9 @@ export class DateRange {
   }
 
   overlaps(other: DateRange): boolean {
-    return this.startTimestamp < other.endTimestamp && this.endTimestamp > other.startTimestamp;
+    return (
+      this.startTimestamp < other.endTimestamp &&
+      this.endTimestamp > other.startTimestamp
+    );
   }
-};
+}

@@ -10,11 +10,7 @@ describe("Reservation", () => {
 
   describe("constructor", () => {
     test("creates a reservation with the given properties", () => {
-      const reservation = new Reservation(
-        "res-001",
-        "car-001",
-        period,
-      );
+      const reservation = new Reservation("res-001", "car-001", period);
 
       expect(reservation.id).toBe("res-001");
       expect(reservation.carId).toBe("car-001");
@@ -22,24 +18,20 @@ describe("Reservation", () => {
     });
 
     test.each(["", " "])("rejects invalid reservation ID: %j", (id) => {
-      expect(
-        () => new Reservation(id, "car-001", period),
-      ).toThrow("Reservation ID must not be empty");
+      expect(() => new Reservation(id, "car-001", period)).toThrow(
+        "Reservation ID must not be empty",
+      );
     });
 
     test.each(["", " "])("rejects invalid car ID: %j", (carId) => {
-      expect(
-        () => new Reservation("res-001", carId, period),
-      ).toThrow("Car ID must not be empty");
+      expect(() => new Reservation("res-001", carId, period)).toThrow(
+        "Car ID must not be empty",
+      );
     });
   });
 
   describe("conflictsWith", () => {
-    const reservation = new Reservation(
-      "res-001",
-      "car-001",
-      period,
-    );
+    const reservation = new Reservation("res-001", "car-001", period);
 
     test.each([
       ["same car with overlapping period", "car-001", true, true],
@@ -57,9 +49,7 @@ describe("Reservation", () => {
             new Date("2026-11-08T10:00:00Z"),
           );
 
-      expect(
-        reservation.conflictsWith(carId, requestedPeriod),
-      ).toBe(expected);
+      expect(reservation.conflictsWith(carId, requestedPeriod)).toBe(expected);
     });
   });
 });

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { Car } from "../domain/Car";
 import { Reservation } from "../domain/Reservation";
 import { DateRange } from "../domain/DateRange";
+import type { Car } from "../domain/Car";
 import type { ReservationRequest } from "../types/ReservationRequest";
 import type { ReservationResult } from "../types/ReservationResult";
 
@@ -22,8 +22,8 @@ export class CarRentalService {
   }
 
   private isCarAvailable(car: Car, period: DateRange): boolean {
-    return !this.reservations.some(
-      (reservation) => reservation.conflictsWith(car.id, period),
+    return !this.reservations.some((reservation) =>
+      reservation.conflictsWith(car.id, period),
     );
   }
 
@@ -34,7 +34,9 @@ export class CarRentalService {
 
     const period = new DateRange(
       request.startDate,
-      new Date(request.startDate.getTime() + request.days * MILLISECONDS_PER_DAY),
+      new Date(
+        request.startDate.getTime() + request.days * MILLISECONDS_PER_DAY,
+      ),
     );
     const car = this.cars.find(
       (car) => car.type === request.carType && this.isCarAvailable(car, period),
@@ -44,11 +46,7 @@ export class CarRentalService {
       return { success: false, reason: "NO_CAR_AVAILABLE" };
     }
 
-    const reservation = new Reservation(
-      randomUUID(),
-      car.id,
-      period,
-    );
+    const reservation = new Reservation(randomUUID(), car.id, period);
     this.reservations.push(reservation);
 
     return { success: true, reservation };
